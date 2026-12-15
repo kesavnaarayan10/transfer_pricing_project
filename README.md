@@ -20,12 +20,12 @@ An end-to-end **Transfer Pricing (TNMM) Benchmarking & Financial Compliance Stud
 ├── data/
 │   └── raw_financials_clean.csv        # 48-row standalone financial dataset (FY-24 to FY-26)
 ├── sql/
-│   ├── 01_tp_screening.sql             # SQLite / ANSI SQL quantitative screening & Accept/Reject query
+│   ├── screening.sql             # SQLite / ANSI SQL quantitative screening & Accept/Reject query
 │   └── screening_results.csv           # Exported 16-company screening output (11 Accept, 5 Reject)
 ├── excel/
-│   └── TP_Benchmarking_Model.xlsx      # 4-tab dynamic model (Dashboard, Raw Data, Screening Matrix, WCA & Rule 10CA)
-├── r_analysis/
-│   ├── Econometric_Validation.Rmd      # R Markdown script (dplyr screening, OLS scale check, IQR boxplot)
+│   └── TP_Benchmarking_dashboard.xlsx      # 4-tab dynamic model (Dashboard, Raw Data, Screening Matrix, WCA & Rule 10CA)
+├── r_markdown/
+│   ├── Econometric_Validationrmd.Rmd      # R Markdown script (dplyr screening, OLS scale check, IQR boxplot)
 │   └── Econometric_Validation.pdf      # Knitted R statistical report & diagnostic plots
 ├── docs/
 │   └── TP_Documentation_Memo.md        # Formal Transfer Pricing compliance & findings memorandum
