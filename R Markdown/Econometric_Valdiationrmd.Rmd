@@ -1,0 +1,90 @@
+---
+title: "TP Benchmark"
+author: "S Kesav Naarayan"
+date: "2026-12-15"
+output:
+  pdf_document: default
+  html_document: default
+---
+
+
+
+```{r load-data, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE)
+
+
+df <- read.csv("C:/Users/Asus/Downloads/raw_financials_clean.csv")
+library(dplyr)
+```
+## R Markdown
+
+
+```{r screening}
+# Summarize 3-year financials per company using dplyr
+summary_df <- df %>%
+  group_by(company_id, company_name, segment) %>%
+  summarize(
+    avg_revenue = mean(revenue),
+    loss_years = sum(operating_profit < 0),
+    rnd_intensity = sum(rnd_expenses) / sum(revenue),
+    weighted_optc = (sum(operating_profit) / sum(operating_cost)) * 100
+  ) %>%
+  ungroup() %>%
+  mutate(log_revenue = log(avg_revenue))
+
+# Filter the 11 accepted comparable peers
+accepted <- subset(
+  summary_df,
+  segment == "IT-SOFTWARE" &
+    avg_revenue >= 50 & avg_revenue <= 5000 &
+    loss_years < 2 &
+    rnd_intensity <= 0.03
+)
+
+nrow(accepted)
+```
+
+### 2. OLS Regression: Scale vs. Operating Margin
+
+```{r regression}
+mod_ols <- lm(weighted_optc ~ log_revenue, data = accepted)
+summary(mod_ols)
+```
+
+### 3. IQR Outlier Check & Rule 10CA Percentiles
+
+```{r percentiles}
+q1 <- quantile(accepted$weighted_optc, 0.25)
+q3 <- quantile(accepted$weighted_optc, 0.75)
+iqr_val <- q3 - q1
+
+# Outlier bounds
+q1 - 1.5 * iqr_val
+q3 + 1.5 * iqr_val
+
+# Indian Rule 10CA Arm's Length Range (35th to 65th Percentile)
+quantile(accepted$weighted_optc, c(0.35, 0.50, 0.65))
+```
+
+### 4. Diagnostic Plots
+
+```{r plots}
+# Plot 1: Scale vs. Operating Margin with OLS Line
+plot(
+  accepted$log_revenue, accepted$weighted_optc,
+  main = "Firm Scale vs. Operating Margin (Accepted Peers)",
+  xlab = "Log of 3-Year Average Revenue",
+  ylab = "3-Year Weighted OP/TC (%)"
+)
+abline(mod_ols)
+
+# Plot 2: Boxplot of Operating Margins
+boxplot(
+  accepted$weighted_optc,
+  horizontal = TRUE,
+  main = "Distribution of Operating Margins (n = 11)",
+  xlab = "3-Year Weighted OP/TC (%)"
+)
+abline(v = 8.70, lty = 2)
+```
+

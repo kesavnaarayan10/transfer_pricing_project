@@ -1,0 +1,17 @@
+company_id,company_name,segment,avg_3yr_revenue,loss_years,rnd_pct_of_rev,weighted_optc_pct,screening_status
+4,Birlasoft Ltd,IT-SOFTWARE,2708.33,0,0.0,12.94,Accept
+5,Zensar Technologies Ltd,IT-SOFTWARE,2328.0,0,0.0,26.81,Accept
+6,Mastek Ltd,IT-SOFTWARE,763.67,0,0.0,16.43,Accept
+7,Happiest Minds Technologies Ltd,IT-SOFTWARE,1597.67,0,0.0,15.62,Accept
+8,Cyient Ltd,IT-SOFTWARE,2412.67,0,0.0,27.79,Accept
+9,eClerx Services Ltd,IT-SOFTWARE,2461.67,0,0.0,24.46,Accept
+10,Datamatics Global Services Ltd,IT-SOFTWARE,706.0,0,0.0,9.12,Accept
+11,Saksoft Ltd,IT-SOFTWARE,438.0,0,0.0,20.86,Accept
+12,R Systems International Ltd,IT-SOFTWARE,972.0,0,0.0,21.19,Accept
+13,Latent View Analytics Ltd,IT-SOFTWARE,345.67,0,0.0,32.83,Accept
+14,Aurionpro Solutions Ltd,IT-SOFTWARE,756.0,0,0.0,12.62,Accept
+1,TATA CONSULTANCY SERVICES LTD,IT-SOFTWARE,254412.67,0,1.05,32.75,Reject: Turnover Filter (<50 Cr or >5000 Cr)
+2,Infosys Ltd,IT-SOFTWARE,138114.67,0,0.63,29.07,Reject: Turnover Filter (<50 Cr or >5000 Cr)
+3,Wipro Ltd,IT-SOFTWARE,68904.0,0,0.64,19.76,Reject: Turnover Filter (<50 Cr or >5000 Cr)
+15,Newgen Software Technologies Ltd,IT-SOFTWARE,1303.33,0,10.0,30.15,Reject: High R&D / IP Owner (>3%)
+16,63 Moons Technologies Ltd,IT-SOFTWARE,162.67,2,0.0,-8.97,Reject: Persistent Loss Maker
