@@ -24,7 +24,7 @@ An end-to-end **Transfer Pricing (TNMM) Benchmarking & Financial Compliance Stud
 │   └── screening_results.csv           # Exported 16-company screening output (11 Accept, 5 Reject)
 ├── excel/
 │   └── TP_Benchmarking_dashboard.xlsx      # 4-tab dynamic model (Dashboard, Raw Data, Screening Matrix, WCA & Rule 10CA)
-├── r_markdown/
+├── r markdown/
 │   ├── Econometric_Validationrmd.Rmd      # R Markdown script (dplyr screening, OLS scale check, IQR boxplot)
 │   └── Econometric_Validation.pdf      # Knitted R statistical report & diagnostic plots
 ├── docs/
